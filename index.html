@@ -234,7 +234,7 @@
                     <thead>
                         <tr>
                             <th>
-                                <input multiple id="localImageSelector" name="localImageSelector" type="file" accept="" />
+                                <input multiple id="localImageSelector" name="localImageSelector" type="file"accept=".png,.jpg,.jpeg,.gif,.bmp,.webp,.avif,.svg,.ico">
                             </th>
                             <th class="cellVerticalGap"></th>
                             <th id="exportButtonCell" hidden>
@@ -384,9 +384,6 @@
         // #####################################################################################
         // #####################################################################################
         // #####################################################################################
-
-
-        const ALLOWED_IMAGES = ["png", "jpg", "jpeg", "gif", "bmp", "webp", "avif", "svg", "ico"];
 
         const INPUT_AND_OUTPUT_SECTION = document.getElementById("io");
         const LOCAL_IMAGE_SELECTOR = document.getElementById("localImageSelector");
@@ -1323,11 +1320,7 @@
         // #####################################################################################
         // #####################################################################################
         // #####################################################################################
-
-        LOCAL_IMAGE_SELECTOR.accept = ALLOWED_IMAGES
-            .map(ext => `.${ext}`)
-            .join(",");
-
+ 
         LOCAL_IMAGE_SELECTOR.addEventListener("change", processImages);
 
         // #####################################################################################
